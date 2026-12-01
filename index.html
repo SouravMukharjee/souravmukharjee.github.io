@@ -623,30 +623,39 @@
         <p><em>Finance and Financial Accounting Research Group | Jan 2026 – Present</em></p>        
       </div>
     
-      <!-- Existing content inside “show more” -->
-        <details class="exp-more">
-          <summary>Show More Work Experience ⬇️ </summary>
-        
-          <div class="exp-item">
-            <h3>Senior Officer – Data Analytics & MIS</h3>
-            <p><em>Chartered Life Insurance Company Ltd | Aug 2022 – May 2023</em></p>
-            <ul>
-              <li>Visualized data for business projections and trends.</li>
-              <li>Analyzed monthly claims data and facilitated strategic development.</li>
-              <li>Created dashboards and automated reports using <strong>Power BI, Python, Excel</strong>.</li>
-            </ul>
-          </div>
-        
-          <div class="exp-item">
-            <h3>Trainee Officer (MTO) – Data Analytics & MIS</h3>
-            <p><em>Chartered Life Insurance Company Ltd | Feb 2022 – Jul 2022</em></p>
-            <ul>
-              <li>Maintained and updated customer database systems.</li>
-              <li>Conducted AI-assisted reinsurance settlements.</li>
-              <li>Collaborated with J.B. Boda Group and stakeholders for business development.</li>
-            </ul>
-          </div>
-        </details>
+    <div id="exp-more" style="display:none;">
+    
+        <div class="card">
+            <div style="
+            border-left:4px solid #38bdf8;
+            padding-left:25px;
+            ">
+                <h3>Senior Officer – Data Analytics & MIS</h3>
+                <p>
+                    Chartered Life Insurance Company Ltd<br>
+                    Aug 2022 – May 2023
+                </p>
+            </div>
+        </div>
+    
+        <div class="card">
+            <div style="
+            border-left:4px solid #38bdf8;
+            padding-left:25px;
+            ">
+                <h3>Management Trainee Officer (MTO) – Data Analytics & MIS</h3>
+                <p>
+                    Chartered Life Insurance Company Ltd<br>
+                    Feb 2022 – Jul 2022
+                </p>
+            </div>
+        </div>
+    
+    </div>
+    
+    <button id="expBtn" class="btn" onclick="toggleExperience()">
+        View Previous Experience
+    </button>
 
     
     </section>
@@ -1238,7 +1247,21 @@
     window.addEventListener("scroll", revealContactRows);
     window.addEventListener("load", revealContactRows);
     </script>
+    <script>
+function toggleExperience() {
 
+    const more = document.getElementById("exp-more");
+    const btn = document.getElementById("expBtn");
+
+    if (more.style.display === "none" || more.style.display === "") {
+        more.style.display = "block";
+        btn.innerText = "Show Less";
+    } else {
+        more.style.display = "none";
+        btn.innerText = "View Previous Experience";
+    }
+}
+</script>
 
 </body>
 
