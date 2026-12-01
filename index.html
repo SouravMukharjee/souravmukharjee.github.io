@@ -1191,267 +1191,271 @@ document.addEventListener("DOMContentLoaded", function () {
         
     </footer>
 
-    <script>
-    document.addEventListener("DOMContentLoaded", function () {
-    
-      // 1. Typed Effect
-      const interests = [
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // 1. HERO TYPING EFFECT
+    const interests = [
         "Machine Learning in FinTech",
         "Sustainable Finance",
         "Cryptocurrency and Digital Asset",
         "AI in Data-Driven Decisions"
-      ];
-    
-      const animatedText = document.getElementById("animated-text");
-      if (!animatedText) return;
-    
-      let i = 0, j = 0, deleting = false;
-    
-      function typeEffect() {
-        let current = interests[i];
-    
-        if (!deleting) {
-          animatedText.innerHTML = current.substring(0, j + 1) + '<span class="cursor"></span>';
-          j++;
-          if (j === current.length) {
-            deleting = true;
-            setTimeout(typeEffect, 1500);
-            return;
-          }
-        } else {
-          animatedText.innerHTML = current.substring(0, j - 1) + '<span class="cursor"></span>';
-          j--;
-          if (j === 0) {
-            deleting = false;
-            i = (i + 1) % interests.length;
-          }
+    ];
+
+    const animatedText = document.getElementById("animated-text");
+
+    if (animatedText) {
+        let i = 0, j = 0, deleting = false;
+
+        function typeEffect() {
+            const current = interests[i];
+
+            if (!deleting) {
+                animatedText.innerHTML =
+                    current.substring(0, j + 1) +
+                    '<span class="cursor"></span>';
+
+                j++;
+
+                if (j === current.length) {
+                    deleting = true;
+                    setTimeout(typeEffect, 1500);
+                    return;
+                }
+            } else {
+                animatedText.innerHTML =
+                    current.substring(0, j - 1) +
+                    '<span class="cursor"></span>';
+
+                j--;
+
+                if (j === 0) {
+                    deleting = false;
+                    i = (i + 1) % interests.length;
+                }
+            }
+
+            setTimeout(typeEffect, deleting ? 50 : 100);
         }
-        setTimeout(typeEffect, deleting ? 50 : 100);
-      }
-      typeEffect();
-    
-      // 2. Main Research Read More
-      const readBtn = document.getElementById("readBtn");
-      const dots = document.getElementById("dots");
-      const moreText = document.getElementById("more");
-    
-      if (readBtn && dots && moreText) {
-        readBtn.addEventListener("click", function () {
-          if (moreText.style.display === "inline") {
+
+        typeEffect();
+    }
+
+
+    // 2. PROJECT READ MORE
+    window.toggleReadMore = function (id, event) {
+        const dots = document.getElementById(id + "-dots");
+        const more = document.getElementById(id + "-more");
+        const btn = event.currentTarget;
+
+        if (!dots || !more || !btn) return;
+
+        if (more.style.display === "inline") {
             dots.style.display = "inline";
-            moreText.style.display = "none";
-            readBtn.innerText = "Read More";
-          } else {
-            dots.style.display = "none";
-            moreText.style.display = "inline";
-            readBtn.innerText = "Read Less";
-          }
-        });
-      }
-    
-      // 3. Project Cards Read More
-      window.toggleReadMore = function (id, event) {
-        var d = document.getElementById(id + "-dots");
-        var m = document.getElementById(id + "-more");
-        var btn = event.currentTarget;
-    
-        if (m.style.display === "inline") {
-          d.style.display = "inline";
-          m.style.display = "none";
-          btn.innerHTML = "Read More";
+            more.style.display = "none";
+            btn.textContent = "Read More";
         } else {
-          d.style.display = "none";
-          m.style.display = "inline";
-          btn.innerHTML = "Read Less";
+            dots.style.display = "none";
+            more.style.display = "inline";
+            btn.textContent = "Read Less";
         }
-      };
-    
-      // 4. Masters Read More
-      window.toggleMasters = function () {
+    };
+
+
+    // 3. MASTERS READ MORE
+    window.toggleMasters = function () {
         const more = document.getElementById("m-more");
         const btn = document.getElementById("m-readBtn");
-        const isHidden = window.getComputedStyle(more).display === "none";
-    
-        if (isHidden) {
-          more.style.display = "block";
-          btn.innerText = "Read Less";
+
+        if (!more || !btn) return;
+
+        if (window.getComputedStyle(more).display === "none") {
+            more.style.display = "block";
+            btn.textContent = "Read Less";
         } else {
-          more.style.display = "none";
-          btn.innerText = "Read More";
+            more.style.display = "none";
+            btn.textContent = "Read More";
         }
-      };
-    
-      // 5. Scroll Animation
-      function animateTopics() {
+    };
+
+
+    // 4. TOPIC AND SKILL ANIMATIONS
+    function animateTopics() {
         const topics = document.querySelectorAll(".topic");
         const triggerBottom = window.innerHeight * 0.9;
-    
+
         topics.forEach(topic => {
-          if (topic.getBoundingClientRect().top < triggerBottom) {
-            topic.classList.add("visible");
-          }
+            if (topic.getBoundingClientRect().top < triggerBottom) {
+                topic.classList.add("visible");
+            }
         });
-      }
-    
-      window.addEventListener("scroll", animateTopics);
-      animateTopics();
-    
-      // 6. Comment Box
-      window.submitComment = function () {
-        const comment = document.getElementById("commentBox").value.trim();
+    }
+
+    window.addEventListener("scroll", animateTopics);
+    animateTopics();
+
+
+    // 5. COMMENT BOX
+    window.submitComment = function () {
+        const commentBox = document.getElementById("commentBox");
+        const commentDisplay = document.getElementById("commentDisplay");
+        const commentText = document.getElementById("commentText");
+
+        if (!commentBox || !commentDisplay || !commentText) return;
+
+        const comment = commentBox.value.trim();
+
         if (comment) {
-          document.getElementById("commentText").innerText = comment;
-          document.getElementById("commentDisplay").style.display = "block";
-          document.getElementById("commentBox").value = "";
+            commentText.innerText = comment;
+            commentDisplay.style.display = "block";
+            commentBox.value = "";
         }
-      };
-    
-      window.closeComment = function () {
-        document.getElementById("commentBox").value = "";
-        document.getElementById("commentDisplay").style.display = "none";
-      };
-    
-      /* ========= FIXED PUBLICATION SECTION ========= */
-    
-      window.toggleAbstract = function (btn) {
+    };
+
+    window.closeComment = function () {
+        const commentBox = document.getElementById("commentBox");
+        const commentDisplay = document.getElementById("commentDisplay");
+
+        if (commentBox) commentBox.value = "";
+        if (commentDisplay) commentDisplay.style.display = "none";
+    };
+
+
+    // 6. PUBLICATION KEYWORDS
+    window.toggleAbstract = function (btn) {
         const card = btn.closest(".pub-card");
+        if (!card) return;
+
         const abstract = card.querySelector(".abstract");
         const citation = card.querySelector(".citation");
-    
+
+        if (!abstract) return;
+
         if (citation) citation.style.display = "none";
-    
+
         if (abstract.style.display === "block") {
-          abstract.style.display = "none";
-          btn.textContent = "Keywords";
+            abstract.style.display = "none";
+            btn.textContent = "Keywords";
         } else {
-          abstract.style.display = "block";
-          btn.textContent = "Hide Keywords";
+            abstract.style.display = "block";
+            btn.textContent = "Hide Keywords";
         }
-      };
-    
-      window.toggleCite = function (btn) {
+    };
+
+
+    // 7. PUBLICATION CITATION
+    window.toggleCite = function (btn) {
         const card = btn.closest(".pub-card");
+        if (!card) return;
+
         const citation = card.querySelector(".citation");
         const abstract = card.querySelector(".abstract");
-    
+
+        if (!citation) return;
+
         if (abstract) abstract.style.display = "none";
-    
+
         if (citation.style.display === "block") {
-          citation.style.display = "none";
-          btn.textContent = "Cite";
+            citation.style.display = "none";
+            btn.textContent = "Cite";
         } else {
-          citation.style.display = "block";
-          btn.textContent = "Hide Cite";
+            citation.style.display = "block";
+            btn.textContent = "Hide Cite";
         }
-      };
-    
-      const pubCards = document.querySelectorAll(".pub-card");
-      function revealPublications() {
+    };
+
+
+    // 8. PUBLICATION CARD ANIMATION
+    const pubCards = document.querySelectorAll(".pub-card");
+
+    function revealPublications() {
         const triggerBottom = window.innerHeight * 0.85;
-    
+
         pubCards.forEach((card, index) => {
-          const cardTop = card.getBoundingClientRect().top;
-          if (cardTop < triggerBottom && !card.classList.contains("fade-in")) {
-            setTimeout(() => {
-              card.style.opacity = 1;
-              card.style.transform = "translateY(0)";
-              card.style.transition = "all 0.6s ease";
-              card.classList.add("fade-in");
-            }, index * 200);
-          }
+            if (
+                card.getBoundingClientRect().top < triggerBottom &&
+                !card.classList.contains("fade-in")
+            ) {
+                setTimeout(() => {
+                    card.style.opacity = "1";
+                    card.style.transform = "translateY(0)";
+                    card.style.transition = "all 0.6s ease";
+                    card.classList.add("fade-in");
+                }, index * 200);
+            }
         });
-      }
-    
-      window.addEventListener("scroll", revealPublications);
-      window.addEventListener("load", revealPublications);
-    
-    });
-    </script>
-    
-    <script>
-    function toggleBachelor() {
-      const more = document.getElementById("b-more");
-      const btn = document.getElementById("b-readBtn");
-    
-      if (more.style.display === "none" || more.style.display === "") {
-        more.style.display = "block";
-        btn.innerText = "Read Less";
-      } else {
-        more.style.display = "none";
-        btn.innerText = "Read More";
-      }
     }
-    </script>
-    
-    <script>
-    const cards = document.querySelectorAll("#projects .card");
-    
-    function revealCardsStaggeredSlide() {
-      const triggerBottom = window.innerHeight * 0.85;
-    
-      cards.forEach((card, index) => {
-        const cardTop = card.getBoundingClientRect().top;
-    
-        if (cardTop < triggerBottom && !card.classList.contains("fade-in-left") && !card.classList.contains("fade-in-right")) {
-          card.style.transform = index % 2 === 0 
-            ? "translateY(30px) translateX(-50px)" 
-            : "translateY(30px) translateX(50px)";
-    
-          setTimeout(() => {
-            card.classList.add(index % 2 === 0 ? "fade-in-left" : "fade-in-right");
-          }, index * 150);
-        }
-      });
-    }
-    
-    window.addEventListener("scroll", revealCardsStaggeredSlide);
-    window.addEventListener("load", revealCardsStaggeredSlide);
-    </script>
-    
-    <script>
-    window.addEventListener("load", () => {
-      const socials = document.querySelectorAll("#hero-socials a");
-      socials.forEach((social, index) => {
+
+    window.addEventListener("scroll", revealPublications);
+    window.addEventListener("load", revealPublications);
+    revealPublications();
+
+
+    // 9. HERO SOCIAL ICON ANIMATION
+    const socials = document.querySelectorAll("#hero-socials a");
+
+    socials.forEach((social, index) => {
         setTimeout(() => {
-          social.classList.add("fade-in-social");
+            social.classList.add("fade-in-social");
         }, index * 300);
-      });
     });
 
-    </script>
-    <script>
-    function revealContactRows() {
-      const rows = document.querySelectorAll(".contact-row");
-      const triggerBottom = window.innerHeight * 0.9;
-    
-      rows.forEach((row, index) => {
-        const rowTop = row.getBoundingClientRect().top;
-    
-        if (rowTop < triggerBottom && !row.classList.contains("visible")) {
-          setTimeout(() => {
-            row.classList.add("visible");
-          }, index * 150); // stagger animation
-        }
-      });
+
+    // 10. PROJECT CARD ANIMATION
+    const projectCards = document.querySelectorAll("#projects .card");
+
+    function revealProjectCards() {
+        const triggerBottom = window.innerHeight * 0.85;
+
+        projectCards.forEach((card, index) => {
+            if (
+                card.getBoundingClientRect().top < triggerBottom &&
+                !card.classList.contains("fade-in-left") &&
+                !card.classList.contains("fade-in-right")
+            ) {
+                card.style.transform = index % 2 === 0
+                    ? "translateY(30px) translateX(-50px)"
+                    : "translateY(30px) translateX(50px)";
+
+                setTimeout(() => {
+                    card.classList.add(
+                        index % 2 === 0
+                            ? "fade-in-left"
+                            : "fade-in-right"
+                    );
+                }, index * 150);
+            }
+        });
     }
-    
+
+    window.addEventListener("scroll", revealProjectCards);
+    window.addEventListener("load", revealProjectCards);
+    revealProjectCards();
+
+
+    // 11. CONTACT ROW ANIMATION
+    function revealContactRows() {
+        const rows = document.querySelectorAll(".contact-row");
+        const triggerBottom = window.innerHeight * 0.9;
+
+        rows.forEach((row, index) => {
+            if (
+                row.getBoundingClientRect().top < triggerBottom &&
+                !row.classList.contains("visible")
+            ) {
+                setTimeout(() => {
+                    row.classList.add("visible");
+                }, index * 150);
+            }
+        });
+    }
+
     window.addEventListener("scroll", revealContactRows);
     window.addEventListener("load", revealContactRows);
-    </script>
-    <script>
-function toggleExperience() {
+    revealContactRows();
 
-    const more = document.getElementById("exp-more");
-    const btn = document.getElementById("expBtn");
-
-    if (more.style.display === "none" || more.style.display === "") {
-        more.style.display = "block";
-        btn.innerText = "Show Less";
-    } else {
-        more.style.display = "none";
-        btn.innerText = "View Previous Experience";
-    }
-}
+});
 </script>
 
 </body>
