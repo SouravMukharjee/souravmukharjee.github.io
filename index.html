@@ -335,37 +335,156 @@
         </div>
     </div>
 
+<style>
+    /* Biography and Research Area section alignment */
+    #research,
+    #research-area {
+        max-width: 1100px;
+        width: 100%;
+        margin: 0 auto !important;
+        padding: 20px 20px !important;
+        box-sizing: border-box;
+    }
+
+    #research h2,
+    #research-area h2 {
+        margin-top: 0;
+        margin-bottom: 18px;
+    }
+
+    /* Biography layout */
+    .biography-card {
+        display: grid;
+        grid-template-columns: 1fr auto 1.4fr;
+        align-items: center;
+        gap: 35px;
+        background: #111827;
+        padding: 35px;
+        border-radius: 16px;
+        margin: 20px 0;
+        box-shadow: 0 4px 15px rgba(0,0,0,.25);
+        box-sizing: border-box;
+    }
+
+    .bio-column {
+        border-left: 4px solid #38bdf8;
+        padding-left: 20px;
+        min-width: 0;
+    }
+
+    .bio-column h3 {
+        color: #38bdf8;
+        margin-top: 0;
+    }
+
+    .bio-details {
+        color: #cbd5e1;
+        line-height: 1.7;
+    }
+
+    .bio-about {
+        color: #e5e7eb;
+        line-height: 1.8;
+        margin: 0;
+    }
+
+    .bio-about a {
+        color: #38bdf8;
+    }
+
+    .bio-photo {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .bio-photo img {
+        width: 220px;
+        height: 220px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 4px solid #38bdf8;
+        box-shadow: 0 8px 25px rgba(56,189,248,.25);
+        flex-shrink: 0;
+    }
+
+    /* Research Area */
+    #research-area {
+        padding-top: 10px !important;
+    }
+
+    .research-area-card {
+        width: 100%;
+        box-sizing: border-box;
+        margin: 10px 0 20px;
+        padding: 25px;
+        background: transparent;
+    }
+
+    .research-area-card h3 {
+        color: #38bdf8;
+        margin-top: 0;
+        margin-bottom: 20px;
+    }
+
+    .topics-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: center;
+    }
+
+    /* Responsive layout */
+    @media (max-width: 850px) {
+        .biography-card {
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+
+        .bio-photo {
+            grid-row: 1;
+        }
+
+        .bio-column {
+            padding-left: 15px;
+        }
+    }
+
+    @media (max-width: 600px) {
+        #research,
+        #research-area {
+            padding: 15px !important;
+        }
+
+        .biography-card {
+            padding: 22px;
+        }
+
+        .bio-photo img {
+            width: 180px;
+            height: 180px;
+        }
+
+        .research-area-card {
+            padding: 15px 0;
+        }
+    }
+</style>
+
+
+<!-- BIOGRAPHY SECTION -->
 
 <section id="research">
 
     <h2>🔍 Biography</h2>
 
-    <!-- THREE-COLUMN BIOGRAPHY LAYOUT -->
-
-    <div style="
-        display:grid;
-        grid-template-columns: 1fr auto 1.4fr;
-        align-items:center;
-        gap:35px;
-        background:#111827;
-        padding:35px;
-        border-radius:16px;
-        margin:30px 0;
-        box-shadow:0 4px 15px rgba(0,0,0,.25);
-    ">
+    <div class="biography-card">
 
         <!-- LEFT: PROFESSIONAL EXPERIENCE -->
 
-        <div style="
-            border-left:4px solid #38bdf8;
-            padding-left:20px;
-        ">
+        <div class="bio-column">
 
-            <h3 style="
-                color:#38bdf8;
-                margin-top:0;
-                margin-bottom:25px;
-            ">
+            <h3 style="margin-bottom:25px;">
                 Professional Experience
             </h3>
 
@@ -373,7 +492,7 @@
 
                 <strong>Doctoral Researcher</strong><br>
 
-                <span style="color:#cbd5e1; line-height:1.7;">
+                <span class="bio-details">
                     University of Vaasa<br>
                     Vaasa, Finland<br>
                     2026 – Present
@@ -385,7 +504,7 @@
 
                 <strong>Senior Officer, Data Analytics & MIS</strong><br>
 
-                <span style="color:#cbd5e1; line-height:1.7;">
+                <span class="bio-details">
                     Chartered Life Insurance Co. Ltd.<br>
                     Dhaka, Bangladesh<br>
                     Aug 2022 – May 2023
@@ -397,7 +516,7 @@
 
                 <strong>Management Trainee Officer (MTO)</strong><br>
 
-                <span style="color:#cbd5e1; line-height:1.7;">
+                <span class="bio-details">
                     Chartered Life Insurance Co. Ltd.<br>
                     Dhaka, Bangladesh<br>
                     Feb 2022 – Jul 2022
@@ -410,57 +529,32 @@
 
         <!-- MIDDLE: PROFILE IMAGE -->
 
-        <div style="
-            display:flex;
-            justify-content:center;
-            align-items:center;
-        ">
+        <div class="bio-photo">
 
             <img
                 src="https://souravfin.wordpress.com/wp-content/uploads/2025/04/1728204879496-2-copy.jpg"
                 alt="Sourav Mukharjee"
-                style="
-                    width:220px;
-                    height:220px;
-                    object-fit:cover;
-                    border-radius:50%;
-                    border:4px solid #38bdf8;
-                    box-shadow:0 8px 25px rgba(56,189,248,.25);
-                    flex-shrink:0;
-                "
             >
 
         </div>
 
 
-        <!-- RIGHT: BIOGRAPHY AND DETAILS -->
+        <!-- RIGHT: BIOGRAPHY -->
 
-        <div style="
-            border-left:4px solid #38bdf8;
-            padding-left:25px;
-            min-width:0;
-        ">
+        <div class="bio-column" style="padding-left:25px;">
 
-            <h3 style="
-                color:#38bdf8;
-                margin-top:0;
-                margin-bottom:20px;
-            ">
+            <h3 style="margin-bottom:20px;">
                 About Me
             </h3>
 
-            <p style="
-                margin:0;
-                color:#e5e7eb;
-                line-height:1.8;
-            ">
+            <p class="bio-about">
 
                 I am a Doctoral Researcher in Economics and Business Administration at
 
                 <a
                     href="https://www.uwasa.fi/en/person/2962537"
                     target="_blank"
-                    style="color:#38bdf8;"
+                    rel="noopener noreferrer"
                 >
                     University of Vaasa
                 </a>.
@@ -470,7 +564,7 @@
 
                 <span id="dots">...</span>
 
-                <span id="more">
+                <span id="more" style="display:none;">
 
                     <br><br>
 
@@ -483,7 +577,7 @@
                     <a
                         href="https://cse.uap-bd.edu/"
                         target="_blank"
-                        style="color:#38bdf8;"
+                        rel="noopener noreferrer"
                     >
                         University of Asia Pacific
                     </a>,
@@ -500,7 +594,7 @@
 
             <br>
 
-            <button id="readBtn" class="btn">
+            <button id="readBtn" class="btn" type="button">
                 Read More
             </button>
 
@@ -510,39 +604,99 @@
 
 </section>
 
-    <!-- RESEARCH INTERESTS -->
 
-    <div class="card" style="margin-top: 40px; background: transparent;">
+<!-- RESEARCH AREA: A SEPARATE SECTION -->
 
-        <h3 style="color:#38bdf8; margin-bottom: 25px;">
-            🔍 Research Area
-        </h3>
+<section id="research-area">
 
-        <div class="topics-container" style="display:flex; flex-wrap:wrap; gap:20px; justify-content: center;">
+    <div class="research-area-card">
+
+        <h3>🔍 Research Area</h3>
+
+        <div class="topics-container">
 
             <div class="topic">
-                <img src="https://cdn-icons-png.flaticon.com/512/906/906175.png" style="width:45px;" alt="icon">
-                <br><strong>ML & Sustainable Finance</strong>
+                <img
+                    src="https://cdn-icons-png.flaticon.com/512/906/906175.png"
+                    style="width:45px;"
+                    alt="Machine learning icon"
+                >
+                <br>
+                <strong>ML & Sustainable Finance</strong>
             </div>
 
             <div class="topic">
-                <img src="https://cdn-icons-png.flaticon.com/512/919/919825.png" style="width:45px;" alt="icon">
-                <br><strong>Cryptocurrency Uncertainty</strong>
+                <img
+                    src="https://cdn-icons-png.flaticon.com/512/919/919825.png"
+                    style="width:45px;"
+                    alt="Cryptocurrency icon"
+                >
+                <br>
+                <strong>Cryptocurrency Uncertainty</strong>
             </div>
 
             <div class="topic">
-                <img src="https://cdn-icons-png.flaticon.com/512/906/906334.png" style="width:45px;" alt="icon">
-                <br><strong>XAI in Stock Exchange</strong>
+                <img
+                    src="https://cdn-icons-png.flaticon.com/512/906/906334.png"
+                    style="width:45px;"
+                    alt="Stock exchange icon"
+                >
+                <br>
+                <strong>XAI in Stock Exchange</strong>
             </div>
 
             <div class="topic">
-                <img src="https://cdn-icons-png.flaticon.com/512/190/190411.png" style="width:45px;" alt="icon">
-                <br><strong>Advanced Data Analytics and Statistical Models</strong>
+                <img
+                    src="https://cdn-icons-png.flaticon.com/512/190/190411.png"
+                    style="width:45px;"
+                    alt="Data analytics icon"
+                >
+                <br>
+                <strong>Advanced Data Analytics and Statistical Models</strong>
             </div>
+
         </div>
+
     </div>
 
 </section>
+
+
+<!-- READ MORE BUTTON FUNCTION -->
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const readBtn = document.getElementById("readBtn");
+    const moreText = document.getElementById("more");
+    const dots = document.getElementById("dots");
+
+    if (readBtn && moreText && dots) {
+
+        readBtn.addEventListener("click", function () {
+
+            if (moreText.style.display === "none") {
+
+                moreText.style.display = "inline";
+                dots.style.display = "none";
+                readBtn.textContent = "Read Less";
+
+            } else {
+
+                moreText.style.display = "none";
+                dots.style.display = "inline";
+                readBtn.textContent = "Read More";
+
+            }
+
+        });
+
+    }
+
+});
+</script>
+
+
 
     <section id="publications">
     
