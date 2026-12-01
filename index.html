@@ -1166,11 +1166,10 @@
       ];
     
       const animatedText = document.getElementById("animated-text");
-      if (!animatedText) return;
-    
-      let i = 0, j = 0, deleting = false;
-    
-      function typeEffect() {
+
+        if (animatedText) {
+            let i = 0, j = 0, deleting = false;        
+            function typeEffect() {
         let current = interests[i];
     
         if (!deleting) {
@@ -1178,9 +1177,10 @@
           j++;
           if (j === current.length) {
             deleting = true;
-            setTimeout(typeEffect, 1500);
-            return;
-          }
+            setTimeout(typeEffect, deleting ? 50 : 100);
+        }
+            typeEffect();
+    }
         } else {
           animatedText.innerHTML = current.substring(0, j - 1) + '<span class="cursor"></span>';
           j--;
@@ -1417,43 +1417,6 @@ function toggleExperience() {
 }
 </script>
     
-
-<!-- READ MORE BUTTON FUNCTION -->
-
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-
-    const readBtn = document.getElementById("readBtn");
-    const moreText = document.getElementById("more");
-    const dots = document.getElementById("dots");
-
-    if (readBtn && moreText && dots) {
-
-        readBtn.addEventListener("click", function () {
-
-            if (moreText.style.display === "none") {
-
-                moreText.style.display = "inline";
-                dots.style.display = "none";
-                readBtn.textContent = "Read Less";
-
-            } else {
-
-                moreText.style.display = "none";
-                dots.style.display = "inline";
-                readBtn.textContent = "Read More";
-
-            }
-
-        });
-
-    }
-
-});
-</script>
-
-
-
 </body>
 
 </html>
