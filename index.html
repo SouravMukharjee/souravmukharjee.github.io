@@ -133,6 +133,134 @@
       transform: scale(1.15);
     }
     
+/* AWARDS & COURSES SECTION */
+
+#awards {
+    max-width: 1000px;
+    margin: auto;
+    padding: 60px 20px;
+}
+
+.awards-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(280px, 1fr)
+    );
+    gap: 20px;
+}
+
+.award-card {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    background: #111827;
+    padding: 25px;
+    border-radius: 14px;
+    border: 1px solid rgba(56, 189, 248, 0.12);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.award-card:hover {
+    transform: translateY(-5px);
+    border-color: #38bdf8;
+}
+
+.award-icon {
+    font-size: 30px;
+    flex-shrink: 0;
+}
+
+.award-content {
+    min-width: 0;
+}
+
+.award-content h3,
+.course-card h3 {
+    color: #e5e7eb;
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+.award-content p {
+    color: #cbd5e1;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.award-institution {
+    color: #38bdf8 !important;
+    font-weight: 600;
+}
+
+.award-topic {
+    background: rgba(56, 189, 248, 0.08);
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.award-link {
+    display: inline-block;
+    margin-top: 8px;
+    color: #38bdf8;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.award-link:hover {
+    color: #22c55e;
+    text-decoration: underline;
+}
+
+.course-card {
+    background: #111827;
+    padding: 25px;
+    border-radius: 14px;
+    border: 1px solid rgba(56, 189, 248, 0.12);
+    transition: transform 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.course-card:hover {
+    transform: translateY(-5px);
+    border-color: #38bdf8;
+}
+
+.course-card p {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.course-tag {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 5px 12px;
+    background: rgba(56, 189, 248, 0.1);
+    color: #38bdf8;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+@media (max-width: 600px) {
+    #awards {
+        padding: 40px 15px;
+    }
+
+    .award-card {
+        padding: 20px;
+        gap: 12px;
+    }
+
+    .award-icon {
+        font-size: 25px;
+    }
+}
+
+    
     /* 5. SECTIONS & CARDS */
     section {
       max-width: 1000px;
@@ -317,7 +445,7 @@
         <h3 id="animated-text"></h3>
     
         <div style="margin-top: 25px;">
-            <a class="btn" href="https://souravfin.wordpress.com/wp-content/uploads/2026/09/souravcv.pdf" target="_blank">
+            <a class="btn" href="https://souravfin.wordpress.com/wp-content/uploads/2026/11/sourav_cv.pdf" target="_blank">
                 Download Resume
             </a>
         </div>
@@ -853,6 +981,192 @@ document.addEventListener("DOMContentLoaded", function () {
             </div>
 
     </section>
+    
+<!-- AWARDS & COURSES SECTION -->
+
+<section id="awards">
+
+    <h2>🏆 Awards & Professional Courses</h2>
+
+    <p style="color:#94a3b8; margin-bottom:30px;">
+        Academic recognition, professional development, and international
+        learning experiences that have shaped my journey.
+    </p>
+
+    <!-- AWARDS -->
+
+    <h3 style="color:#38bdf8; margin-bottom:20px;">
+        🏅 Awards & Recognition
+    </h3>
+
+    <div class="awards-grid">
+
+        <!-- Erasmus BIP Award -->
+
+        <div class="award-card">
+
+            <div class="award-icon">🌍</div>
+
+            <div class="award-content">
+
+                <h3>Erasmus BIP Summer Course – Group Presentation Award</h3>
+
+                <p class="award-institution">
+                    University of Vaasa, Finland
+                </p>
+
+                <p>
+                    Received an award certificate in recognition of our
+                    group's presentation during the Erasmus BIP summer course.
+                </p>
+
+                <p class="award-topic">
+                    Presentation Topic:
+                    <strong>Sustainable Finance & Cryptocurrency Volatility</strong>
+                </p>
+
+                <a
+                    href="https://www.linkedin.com/in/sourav-mukharjee/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="award-link"
+                >
+                    View LinkedIn Profile ↗
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- International Excellence Award -->
+
+        <div class="award-card">
+
+            <div class="award-icon">🎓</div>
+
+            <div class="award-content">
+
+                <h3>International Excellence Award</h3>
+
+                <p class="award-institution">
+                    University of Vaasa, Finland
+                </p>
+
+                <p>
+                    Recognized for academic achievement during my
+                    Master's studies in Industrial Systems Analytics.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Dean's Award -->
+
+        <div class="award-card">
+
+            <div class="award-icon">📜</div>
+
+            <div class="award-content">
+
+                <h3>Dean's Meritorious Student Award</h3>
+
+                <p class="award-institution">
+                    University of Asia Pacific, Bangladesh
+                </p>
+
+                <p>
+                    Academic recognition received during my Bachelor's
+                    studies in Computer Science & Engineering.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- COURSES & CERTIFICATIONS -->
+
+    <h3 style="color:#38bdf8; margin:45px 0 20px;">
+        📚 Courses & Certifications
+    </h3>
+
+    <div class="awards-grid">
+
+        <div class="course-card">
+
+            <h3>🌱 Net Zero 101</h3>
+
+            <p>
+                United Nations University
+            </p>
+
+            <span class="course-tag">
+                Sustainability
+            </span>
+
+        </div>
+
+
+        <div class="course-card">
+
+            <h3>🔬 Research Ethics</h3>
+
+            <p>
+                University of Helsinki
+            </p>
+
+            <span class="course-tag">
+                Research Training
+            </span>
+
+        </div>
+
+
+        <div class="course-card">
+
+            <h3>💼 Job Ethics and Law in Europe</h3>
+
+            <p>
+                Barona Bootcamp
+            </p>
+
+            <span class="course-tag">
+                Professional Development
+            </span>
+
+        </div>
+
+
+        <div class="course-card">
+
+            <h3>🏠 Meaningful Home Automation</h3>
+
+            <p>
+                Demola Finland
+            </p>
+
+            <span class="course-tag">
+                Innovation & Automation
+            </span>
+
+        </div>
+        <div class="award-card">
+        <h3>Peer Reviewer</h3>
+        <p><strong>SAGE Publications</strong></p>
+        <p>
+            Contributing to academic research through peer review
+            for scholarly publications.
+        </p>
+        </div>
+
+    </div>
+
+</section>
 
     <section id="skills">
 
