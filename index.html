@@ -1611,11 +1611,10 @@ document.addEventListener("DOMContentLoaded", function () {
     // delete from here
     
 document.addEventListener("DOMContentLoaded", () => {
-  const counters = document.querySelectorAll(
-    "#research-stats .counter"
-  );
+  // RESEARCH STATISTICS COUNTER
+const counters = document.querySelectorAll("#research-stats .counter");
 
-  const animateCounter = (element) => {
+const animateCounter = (element) => {
     const selector = element.dataset.countFrom;
     const target = document.querySelectorAll(selector).length;
 
@@ -1623,35 +1622,38 @@ document.addEventListener("DOMContentLoaded", () => {
     const startTime = performance.now();
 
     function update(currentTime) {
-      const progress = Math.min(
-        (currentTime - startTime) / duration, 1
-      );
+        const progress = Math.min(
+            (currentTime - startTime) / duration, 1
+        );
 
-      const eased = 1 - Math.pow(1 - progress, 3);
+        const eased = 1 - Math.pow(1 - progress, 3);
 
-      element.textContent = Math.floor(target * eased);
+        element.textContent = Math.floor(target * eased);
 
-      if (progress < 1) {
-        requestAnimationFrame(update);
-      } else {
-        element.textContent = target;
-      }
+        if (progress < 1) {
+            requestAnimationFrame(update);
+        } else {
+            element.textContent = target;
+        }
     }
 
     requestAnimationFrame(update);
-  };
+};
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        animateCounter(entry.target);
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.5 });
+const statsSection = document.querySelector("#research-stats");
 
-  counters.forEach(counter => observer.observe(counter));
-});
+if (statsSection && counters.length) {
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                counters.forEach(animateCounter);
+                observer.disconnect();
+            }
+        });
+    }, { threshold: 0.3 });
+
+    observer.observe(statsSection);
+}
 
     // delete till here
 
