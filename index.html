@@ -1610,50 +1610,47 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // delete from here
     
-document.addEventListener("DOMContentLoaded", () => {
-  // RESEARCH STATISTICS COUNTER
-const counters = document.querySelectorAll("#research-stats .counter");
 
-const animateCounter = (element) => {
-    const selector = element.dataset.countFrom;
-    const target = document.querySelectorAll(selector).length;
+    document.addEventListener("DOMContentLoaded", () => {
+    
+        // RESEARCH STATISTICS COUNTER
+        const counters = document.querySelectorAll("#research-stats .counter");
+    
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+    
+                    const counter = entry.target;
+                    const target = Number(counter.dataset.target);
+    
+                    const duration = 1500;
+                    const start = performance.now();
+    
+                    function update(now) {
+                        const progress = Math.min(
+                            (now - start) / duration,
+                            1
+                        );
+    
+                        counter.textContent = Math.floor(target * progress);
+    
+                        if (progress < 1) {
+                            requestAnimationFrame(update);
+                        } else {
+                            counter.textContent = target;
+                        }
+                    }
+    
+                    requestAnimationFrame(update);
+                    observer.unobserve(counter);
+                }
+            });
+        }, { threshold: 0.5 });
+    
+        counters.forEach(counter => observer.observe(counter));
+    
+    });
 
-    const duration = 1600;
-    const startTime = performance.now();
-
-    function update(currentTime) {
-        const progress = Math.min(
-            (currentTime - startTime) / duration, 1
-        );
-
-        const eased = 1 - Math.pow(1 - progress, 3);
-
-        element.textContent = Math.floor(target * eased);
-
-        if (progress < 1) {
-            requestAnimationFrame(update);
-        } else {
-            element.textContent = target;
-        }
-    }
-
-    requestAnimationFrame(update);
-};
-
-const statsSection = document.querySelector("#research-stats");
-
-if (statsSection && counters.length) {
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                counters.forEach(animateCounter);
-                observer.disconnect();
-            }
-        });
-    }, { threshold: 0.3 });
-
-    observer.observe(statsSection);
-}
 
     // delete till here
 
