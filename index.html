@@ -537,83 +537,76 @@
     }
       /* I should delete from here */
     
-/* RESEARCH STATISTICS */
 
-.research-stats {
+.research-overview {
   width: 100%;
-  padding: 55px 25px;
-  background: linear-gradient(
-    135deg,
-    #101c32,
-    #172b49,
-    #101c32
-  );
-  border-top: 1px solid rgba(255,255,255,0.08);
-  border-bottom: 1px solid rgba(255,255,255,0.08);
+  padding: 65px 25px;
+  background: transparent;
 }
 
-.stats-container {
-  max-width: 1150px;
+.overview-heading {
+  text-align: center;
+  margin-bottom: 38px;
+}
+
+.overview-heading h2 {
+  color: #ffffff;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.overview-heading p {
+  color: #a6b0c0;
+  font-size: 14px;
+}
+
+.overview-grid {
+  max-width: 1100px;
   margin: auto;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  align-items: center;
+  gap: 20px;
 }
 
-.stat-item {
+.overview-card {
+  background: #1c222c;
+  border: 1px solid #303b4b;
+  padding: 30px 15px;
+  border-radius: 12px;
   text-align: center;
-  padding: 15px 20px;
-  position: relative;
+  transition: all .3s ease;
 }
 
-.stat-number {
-  display: block;
-  font-size: clamp(36px, 4vw, 52px);
-  font-weight: 750;
-  color: #62b5ff;
-  letter-spacing: -1.5px;
-  line-height: 1.2;
+.overview-card:hover {
+  transform: translateY(-5px);
+  border-color: #65b9ff;
+  background: #222c3a;
 }
 
-.stat-label {
-  display: block;
-  color: #d7e2f1;
-  font-size: 14px;
-  font-weight: 500;
-  margin-top: 12px;
-  letter-spacing: 0.3px;
+.overview-card i {
+  font-size: 26px;
+  color: #65b9ff;
+  margin-bottom: 14px;
 }
 
-.stat-line {
-  display: block;
-  width: 35px;
-  height: 3px;
-  background: #62b5ff;
-  border-radius: 5px;
-  margin: 17px auto 0;
-  opacity: 0.8;
+.overview-card h3 {
+  font-size: 40px;
+  color: #65b9ff;
+  margin: 5px 0 10px;
 }
 
-/* MOBILE */
+.overview-card p {
+  color: #dce4ef;
+  font-size: 13px;
+}
 
-@media (max-width: 768px) {
-  .research-stats {
-    padding: 35px 12px;
-  }
-
-  .stats-container {
+@media(max-width: 768px) {
+  .overview-grid {
     grid-template-columns: repeat(2, 1fr);
-    row-gap: 25px;
-  }
-
-  .stat-item {
-    padding: 12px 8px;
-  }
-
-  .stat-label {
-    font-size: 12px;
+    gap: 12px;
   }
 }
+
     /* I should delete till here */
     
     /* Research Area */
