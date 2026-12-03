@@ -535,7 +535,87 @@
         box-shadow: 0 8px 25px rgba(56,189,248,.25);
         flex-shrink: 0;
     }
+      /* I should delete from here */
+    
+/* RESEARCH STATISTICS */
 
+.research-stats {
+  width: 100%;
+  padding: 55px 25px;
+  background: linear-gradient(
+    135deg,
+    #101c32,
+    #172b49,
+    #101c32
+  );
+  border-top: 1px solid rgba(255,255,255,0.08);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.stats-container {
+  max-width: 1150px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+}
+
+.stat-item {
+  text-align: center;
+  padding: 15px 20px;
+  position: relative;
+}
+
+.stat-number {
+  display: block;
+  font-size: clamp(36px, 4vw, 52px);
+  font-weight: 750;
+  color: #62b5ff;
+  letter-spacing: -1.5px;
+  line-height: 1.2;
+}
+
+.stat-label {
+  display: block;
+  color: #d7e2f1;
+  font-size: 14px;
+  font-weight: 500;
+  margin-top: 12px;
+  letter-spacing: 0.3px;
+}
+
+.stat-line {
+  display: block;
+  width: 35px;
+  height: 3px;
+  background: #62b5ff;
+  border-radius: 5px;
+  margin: 17px auto 0;
+  opacity: 0.8;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .research-stats {
+    padding: 35px 12px;
+  }
+
+  .stats-container {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 25px;
+  }
+
+  .stat-item {
+    padding: 12px 8px;
+  }
+
+  .stat-label {
+    font-size: 12px;
+  }
+}
+    /* I should delete till here */
+    
     /* Research Area */
     #research-area {
         padding-top: 10px !important;
@@ -709,6 +789,51 @@
         </div>
     </div>
 </section>
+<!-- I should delete from here -->
+ 
+<section class="research-stats" id="research-stats">
+  <div class="stats-container">
+
+    <div class="stat-item">
+      <span class="stat-number counter"
+            data-count-from=".publication">
+        0
+      </span>
+      <span class="stat-label">Publications</span>
+      <span class="stat-line"></span>
+    </div>
+
+    <div class="stat-item">
+      <span class="stat-number counter"
+            data-count-from=".completed-project">
+        0
+      </span>
+      <span class="stat-label">Completed Projects</span>
+      <span class="stat-line"></span>
+    </div>
+
+    <div class="stat-item">
+      <span class="stat-number counter"
+            data-count-from=".award-item">
+        0
+      </span>
+      <span class="stat-label">Awards & Achievements</span>
+      <span class="stat-line"></span>
+    </div>
+
+    <div class="stat-item">
+      <span class="stat-number counter"
+            data-count-from=".ongoing-project">
+        0
+      </span>
+      <span class="stat-label">Ongoing Projects</span>
+      <span class="stat-line"></span>
+    </div>
+
+  </div>
+</section>
+   
+    <!-- I should delete till here -->
 
 
 <!-- RESEARCH AREA: A SEPARATE SECTION -->
@@ -1489,6 +1614,53 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         
         });
+
+    // delete from here
+    
+document.addEventListener("DOMContentLoaded", () => {
+  const counters = document.querySelectorAll(
+    "#research-stats .counter"
+  );
+
+  const animateCounter = (element) => {
+    const selector = element.dataset.countFrom;
+    const target = document.querySelectorAll(selector).length;
+
+    const duration = 1600;
+    const startTime = performance.now();
+
+    function update(currentTime) {
+      const progress = Math.min(
+        (currentTime - startTime) / duration, 1
+      );
+
+      const eased = 1 - Math.pow(1 - progress, 3);
+
+      element.textContent = Math.floor(target * eased);
+
+      if (progress < 1) {
+        requestAnimationFrame(update);
+      } else {
+        element.textContent = target;
+      }
+    }
+
+    requestAnimationFrame(update);
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateCounter(entry.target);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  counters.forEach(counter => observer.observe(counter));
+});
+
+    // delete till here
 
     // 2. PROJECT READ MORE
     window.toggleReadMore = function (id, event) {
